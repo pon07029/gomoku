@@ -23,6 +23,9 @@ export function ChessBoard({ fen, onMove, turn, getMoves, lastMove, inCheck, win
      // Reconstruct board from FEN
      const tempGame = new Chess(fen);
      setBoard(tempGame.board());
+     // Reset selection on external change (like undo or reset)
+     setSelected(null);
+     setValidMoves([]);
   }, [fen]);
 
   const handleSquareClick = (r: number, c: number) => {
